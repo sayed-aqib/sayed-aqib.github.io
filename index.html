@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sayed Aqib — Data Analyst / Data Scientist</title>
+<meta name="description" content="Sayed Aqib builds classifiers, explainability layers, and analytics dashboards that hold up under scrutiny — not notebook exercises. NLP, ML, and BI work out of Calicut, Kerala.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top">SA<span class="brand-dot">.</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="nav-list" id="navList">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList">
+      <span></span><span></span><span></span>
+      <span class="sr-only">Menu</span>
+    </button>
+    <a class="header-cta" href="mailto:sayedaqib31@gmail.com">Email me</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <p class="eyebrow reveal" data-reveal>Data Analyst / Data Scientist · Calicut, Kerala, India</p>
+      <h1 class="hero-name reveal" data-reveal>Sayed Aqib</h1>
+      <p class="hero-statement reveal" data-reveal>
+        I build classifiers that report their own confidence, dashboards clients can act on the same day, and
+        pipelines that get re-verified byte-for-byte before they're trusted — most recently a legal-clause model
+        that traced its own worst mistake back to a labeling conflict in the source data, not the model.
+      </p>
+      <div class="hero-actions reveal" data-reveal>
+        <a class="btn btn-primary" href="#work">See the flagship work</a>
+        <a class="btn btn-ghost" href="mailto:sayedaqib31@gmail.com">sayedaqib31@gmail.com</a>
+      </div>
+    </div>
+    <div class="hero-marginalia reveal" data-reveal aria-hidden="true">
+      <span class="tag">acc 0.828 ± 0.021</span>
+      <span class="tag">macro-F1 0.806 ± 0.025</span>
+      <span class="tag">5,100 rows verified byte-for-byte</span>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="section-head">
+      <h2>Featured work</h2>
+      <p class="section-sub">Two projects, given the room they need. Everything else is in the grid below.</p>
+    </div>
+
+    <article class="flagship reveal" data-reveal>
+      <div class="flagship-main">
+        <div class="flagship-heading">
+          <h3>Legal Risk Clause Analyzer</h3>
+          <p class="flagship-role">NLP system that classifies risk clauses in commercial contracts and explains its own predictions.</p>
+        </div>
+
+        <p>
+          A fine-tuned DistilBERT classifier scores commercial contract clauses across 10 risk categories, trained
+          on CUAD — the Contract Understanding Atticus Dataset of expert-annotated legal contracts. Stratified
+          5-fold cross-validation put it at <strong>accuracy 0.828 ± 0.021</strong> and <strong>macro-F1 0.806 ±
+          0.025</strong>. Every prediction ships with two layers of explanation: SHAP token attributions over the
+          classifier itself, and a Gemini-powered plain-English gloss on top. It's served two ways — a Streamlit
+          app for quick review, and a FastAPI backend behind a React frontend for anything that needs to integrate
+          further.
+        </p>
+
+        <div class="finding">
+          <h4>The weakest class wasn't a modeling problem</h4>
+          <p>
+            <strong>Uncapped Liability</strong> was the model's worst class — F1 of 0.466, consistently confused
+            with <strong>Cap On Liability</strong>. The instinct is to tune the model. Instead, the confusion was
+            traced back to the source annotations: <strong>87 of 510 CUAD contracts</strong> have the identical
+            text span double-labeled as both classes by CUAD's own expert annotators. Across the full multi-label
+            view, 166 of 3,624 spans carry more than one label — and 74% of those are exactly this Cap /
+            Uncapped pair. The model wasn't making a mistake. It was reproducing genuine disagreement between
+            human legal experts.
+          </p>
+
+          <figure class="venn-figure">
+            <svg viewBox="0 0 520 240" role="img" aria-labelledby="vennTitle vennDesc" class="venn-svg">
+              <title id="vennTitle">Overlap between Cap On Liability and Uncapped Liability labels</title>
+              <desc id="vennDesc">
+                Two overlapping circles representing the label sets Cap On Liability and Uncapped Liability.
+                The overlap is annotated as 87 of 510 contracts sharing an identical text span labeled with both
+                classes.
+              </desc>
+              <circle cx="205" cy="126" r="75" class="venn-circle venn-circle-a" />
+              <circle cx="305" cy="126" r="75" class="venn-circle venn-circle-b" />
+              <text x="85" y="42" class="venn-label venn-label-a">Cap On Liability</text>
+              <text x="435" y="42" class="venn-label venn-label-b" text-anchor="end">Uncapped Liability</text>
+              <text x="255" y="130" class="venn-overlap-count" text-anchor="middle">87</text>
+              <text x="255" y="147" class="venn-overlap-sub" text-anchor="middle">of 510 contracts</text>
+              <line x1="255" y1="161" x2="255" y2="196" class="venn-leader" />
+              <text x="255" y="212" class="venn-callout" text-anchor="middle">identical span, labeled as both by CUAD's own annotators</text>
+            </svg>
+            <figcaption class="stat-row">
+              <span class="stat"><span class="stat-num">166 / 3,624</span> multi-label spans overall</span>
+              <span class="stat"><span class="stat-num">74%</span> of those are this exact pair</span>
+              <span class="stat"><span class="stat-num">F1 0.466</span> on Uncapped Liability, lowest of 10 classes</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <p>
+          The data pipeline itself (<code>prepare_dataset.py</code>) was rebuilt from scratch after the original
+          preprocessing script was lost, and the regenerated dataset was checked against the original
+          byte-for-byte across all 5,100 rows before it went anywhere near training.
+        </p>
+
+        <p class="disclaimer">Built as a technical demonstration. Not legal advice, and not a substitute for review by a qualified attorney.</p>
+
+        <div class="tech-row">
+          <span>Python</span><span>PyTorch</span><span>Hugging Face Transformers</span><span>SHAP</span>
+          <span>FastAPI</span><span>React</span><span>Streamlit</span><span>Gemini API</span>
+        </div>
+
+        <div class="card-links">
+          <!-- TODO: add live GitHub repo URL -->
+          <a class="card-link" data-github href="#" aria-disabled="true">Repository — link pending</a>
+          <!-- TODO: add live demo URL -->
+          <a class="card-link" data-demo href="#" aria-disabled="true">Live demo — link pending</a>
+        </div>
+      </div>
+
+      <aside class="flagship-margin" aria-hidden="true">
+        <span class="tag">DistilBERT · 10 classes</span>
+        <span class="tag">Stratified 5-fold CV</span>
+        <span class="tag">SHAP + LLM explanations</span>
+        <span class="tag">Streamlit + FastAPI/React</span>
+      </aside>
+    </article>
+
+    <article class="flagship reveal" data-reveal>
+      <div class="flagship-main">
+        <div class="flagship-heading">
+          <h3>Hayah Care Analytics Dashboard <span class="pill pill-progress">In progress</span></h3>
+          <p class="flagship-role">Full-stack analytics dashboard for a D2C health-food brand — client engagement, currently active.</p>
+        </div>
+
+        <p>
+          Hayah Care sells a nuts-and-seeds supermix and a coffee powder direct to consumers. The dashboard gives
+          the CEO one executive-summary view covering 10–15 metrics that actually drive decisions: net revenue,
+          revenue growth, new customers, repeat customer rate, repeat product rate, customer lifetime value,
+          return/refund rate, customer acquisition cost, total ad spend, ROAS, cost per purchase, and inventory
+          value. A Meta ads budget management module sits alongside it. Frontend and backend are both built to
+          consume the company's data as it's supplied, rather than around a fixed schema.
+        </p>
+
+        <figure class="mock-figure">
+          <figcaption class="mock-label">Sample data — not real client figures</figcaption>
+          <div class="mock-dashboard" aria-hidden="true">
+            <div class="mock-card"><span class="mock-metric-label">Net revenue</span><span class="mock-metric-value">₹4.2L</span><span class="mock-metric-delta up">+12.4%</span></div>
+            <div class="mock-card"><span class="mock-metric-label">Repeat customer rate</span><span class="mock-metric-value">31%</span><span class="mock-metric-delta up">+3.1pp</span></div>
+            <div class="mock-card"><span class="mock-metric-label">ROAS</span><span class="mock-metric-value">3.6x</span><span class="mock-metric-delta down">-0.2x</span></div>
+            <div class="mock-card"><span class="mock-metric-label">CAC</span><span class="mock-metric-value">₹210</span><span class="mock-metric-delta up">-8%</span></div>
+          </div>
+        </figure>
+
+        <p class="disclaimer">Architecture and metric set shown here; all figures above are synthetic placeholders, not client data.</p>
+
+        <div class="tech-row">
+          <span>Full-stack architecture</span><span>Meta Ads API</span><span>Executive reporting</span>
+        </div>
+
+        <div class="card-links">
+          <!-- TODO: add live GitHub repo URL -->
+          <a class="card-link" data-github href="#" aria-disabled="true">Repository — link pending</a>
+          <!-- TODO: add live demo URL -->
+          <a class="card-link" data-demo href="#" aria-disabled="true">Live demo — link pending</a>
+        </div>
+      </div>
+
+      <aside class="flagship-margin" aria-hidden="true">
+        <span class="tag">CEO summary view</span>
+        <span class="tag">10–15 tracked metrics</span>
+        <span class="tag">Meta budget module</span>
+        <span class="tag">Client-supplied data</span>
+      </aside>
+    </article>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="section-head">
+      <h2>Other projects</h2>
+      <p class="section-sub">Smaller in scope, still shipped end to end.</p>
+    </div>
+
+    <div class="project-grid">
+
+      <article class="project-card reveal" data-reveal>
+        <h3>Stroke Risk Prediction</h3>
+        <p>End-to-end ML pipeline with probability-calibrated classifiers for stroke risk, backed by a 34-page academic report and a 15-slide presentation.</p>
+        <div class="tech-row small">
+          <span>Logistic Regression</span><span>Random Forest</span><span>Gradient Boosting</span><span>Streamlit</span>
+        </div>
+        <div class="card-links">
+          <!-- TODO: add live GitHub repo URL -->
+          <a class="card-link" data-github href="#" aria-disabled="true">Repository — link pending</a>
+          <!-- TODO: add live demo URL -->
+          <a class="card-link" data-demo href="#" aria-disabled="true">Demo — link pending</a>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-reveal>
+        <h3>SalesIQ — Retail Analytics</h3>
+        <p>Forecasting and segmentation on the UCI Online Retail II dataset: demand forecasting, RFM-based customer segmentation, and an explainable churn classifier behind a Material 3 dashboard.</p>
+        <div class="tech-row small">
+          <span>Prophet</span><span>SARIMA</span><span>XGBoost</span><span>K-Means</span><span>SHAP</span><span>Streamlit</span>
+        </div>
+        <div class="card-links">
+          <!-- TODO: add live GitHub repo URL -->
+          <a class="card-link" data-github href="#" aria-disabled="true">Repository — link pending</a>
+          <!-- TODO: add live demo URL -->
+          <a class="card-link" data-demo href="#" aria-disabled="true">Demo — link pending</a>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-reveal>
+        <h3>Conversational Data Analyst Agent</h3>
+        <p>An agentic system on Claude's tool-calling API that answers questions over a dataset, generates charts on request, and keeps context across turns.</p>
+        <div class="tech-row small">
+          <span>Claude API</span><span>Tool calling</span><span>Streamlit</span><span>Multi-turn memory</span>
+        </div>
+        <div class="card-links">
+          <!-- TODO: add live GitHub repo URL -->
+          <a class="card-link" data-github href="#" aria-disabled="true">Repository — link pending</a>
+          <!-- TODO: add live demo URL -->
+          <a class="card-link" data-demo href="#" aria-disabled="true">Demo — link pending</a>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-reveal>
+        <h3>Airline Ticket Price Prediction</h3>
+        <p>Regression modelling over flight pricing data to estimate fares from route, timing, and carrier features.</p>
+        <div class="tech-row small">
+          <span>Python</span><span>Regression</span><span>Pandas</span>
+        </div>
+        <div class="card-links">
+          <!-- TODO: add live GitHub repo URL -->
+          <a class="card-link" data-github href="#" aria-disabled="true">Repository — link pending</a>
+          <!-- TODO: add live demo URL -->
+          <a class="card-link" data-demo href="#" aria-disabled="true">Demo — link pending</a>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-reveal>
+        <h3>Music Genre Classification</h3>
+        <p>Audio feature extraction feeding ML and deep learning classifiers to identify genre from raw tracks.</p>
+        <div class="tech-row small">
+          <span>Audio feature extraction</span><span>ML</span><span>Deep learning</span>
+        </div>
+        <div class="card-links">
+          <!-- TODO: add live GitHub repo URL -->
+          <a class="card-link" data-github href="#" aria-disabled="true">Repository — link pending</a>
+          <!-- TODO: add live demo URL -->
+          <a class="card-link" data-demo href="#" aria-disabled="true">Demo — link pending</a>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-reveal>
+        <h3>Superstore Sales Dashboard</h3>
+        <p>Power BI business intelligence dashboard covering sales, margin, and regional performance for a retail superstore dataset.</p>
+        <div class="tech-row small">
+          <span>Power BI</span><span>DAX</span><span>Data modelling</span>
+        </div>
+        <div class="card-links">
+          <!-- TODO: add live GitHub repo URL -->
+          <a class="card-link" data-github href="#" aria-disabled="true">Repository — link pending</a>
+          <!-- TODO: add live demo URL -->
+          <a class="card-link" data-demo href="#" aria-disabled="true">Demo — link pending</a>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-reveal>
+        <h3>Email Automation with Gemini</h3>
+        <p>Python automation that drafts and sends email using the Gemini API, cutting a repetitive manual task down to a script.</p>
+        <div class="tech-row small">
+          <span>Python</span><span>Gemini API</span><span>Automation</span>
+        </div>
+        <div class="card-links">
+          <!-- TODO: add live GitHub repo URL -->
+          <a class="card-link" data-github href="#" aria-disabled="true">Repository — link pending</a>
+          <!-- TODO: add live demo URL -->
+          <a class="card-link" data-demo href="#" aria-disabled="true">Demo — link pending</a>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-reveal>
+        <h3>AI Chatbot with Gemini API</h3>
+        <p>Conversational Python chatbot on the Gemini API, with API keys kept out of source via environment variables and the project under Git version control.</p>
+        <div class="tech-row small">
+          <span>Python</span><span>Gemini API</span><span>Git</span>
+        </div>
+        <div class="card-links">
+          <!-- TODO: add live GitHub repo URL -->
+          <a class="card-link" data-github href="#" aria-disabled="true">Repository — link pending</a>
+          <!-- TODO: add live demo URL -->
+          <a class="card-link" data-demo href="#" aria-disabled="true">Demo — link pending</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="section-head">
+      <h2>Skills</h2>
+      <p class="section-sub">Grouped by what they're for, not alphabetised.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-group reveal" data-reveal>
+        <h3>Modeling</h3>
+        <ul>
+          <li>Scikit-learn</li>
+          <li>TensorFlow</li>
+          <li>PyTorch</li>
+          <li>Hugging Face Transformers</li>
+          <li>XGBoost</li>
+          <li>Prophet</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal" data-reveal>
+        <h3>Explainability &amp; serving</h3>
+        <ul>
+          <li>SHAP</li>
+          <li>FastAPI</li>
+          <li>Streamlit</li>
+          <li>React</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal" data-reveal>
+        <h3>Data &amp; analysis</h3>
+        <ul>
+          <li>Python</li>
+          <li>SQL</li>
+          <li>Pandas</li>
+          <li>NumPy</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal" data-reveal>
+        <h3>BI &amp; tooling</h3>
+        <ul>
+          <li>Power BI</li>
+          <li>Git</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="certifications">
+    <div class="section-head">
+      <h2>Certifications</h2>
+    </div>
+    <ul class="cert-list">
+      <li class="reveal" data-reveal>Microsoft Azure AI Essentials</li>
+      <li class="reveal" data-reveal>British Airways job simulation</li>
+      <li class="reveal" data-reveal>Deloitte Australia job simulation</li>
+      <li class="reveal" data-reveal>Tata Group GenAI simulation</li>
+      <li class="reveal" data-reveal>Tata Group Data Analytics simulation</li>
+      <li class="reveal" data-reveal>Cisco Data Analytics Essentials</li>
+    </ul>
+  </section>
+
+  <section class="section" id="education">
+    <div class="section-head">
+      <h2>Education &amp; experience</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-col reveal" data-reveal>
+        <h3>Education</h3>
+        <div class="edu-item">
+          <p class="edu-title">PG Diploma in Data Science &amp; Analytics</p>
+          <p class="edu-meta">University of Calicut · Final-year student</p>
+        </div>
+        <div class="edu-item">
+          <p class="edu-title">BSc Applied Statistics with Data Science</p>
+          <p class="edu-meta">University of Calicut</p>
+        </div>
+      </div>
+      <div class="edu-col reveal" data-reveal>
+        <h3>Experience</h3>
+        <div class="edu-item">
+          <p class="edu-title">Data Science Intern</p>
+          <p class="edu-meta">Luminar Technolab — deep learning with ANN/CNN, Power BI</p>
+        </div>
+        <div class="edu-item">
+          <p class="edu-title">Python Django Intern</p>
+          <p class="edu-meta">Avodha EduTech</p>
+        </div>
+        <div class="edu-item">
+          <p class="edu-title">Data Science Intern</p>
+          <p class="edu-meta">Cognifyz Technologies</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact-section" id="contact">
+    <div class="section-head">
+      <h2>Contact</h2>
+      <p class="section-sub">No contact form — it needs a backend this site doesn't have. Email is the fastest way through.</p>
+    </div>
+    <div class="contact-grid reveal" data-reveal>
+      <a class="contact-primary" href="mailto:sayedaqib31@gmail.com">
+        <span class="contact-label">Email</span>
+        <span class="contact-value">sayedaqib31@gmail.com</span>
+      </a>
+      <a class="contact-secondary" href="https://linkedin.com/in/sayed-aqib" target="_blank" rel="noopener noreferrer">
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-value">linkedin.com/in/sayed-aqib</span>
+      </a>
+      <a class="contact-secondary" href="https://github.com/sayed-aqib" target="_blank" rel="noopener noreferrer">
+        <span class="contact-label">GitHub</span>
+        <span class="contact-value">github.com/sayed-aqib</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>&copy; <span id="year">2026</span> Sayed Aqib. Built with plain HTML, CSS and JS.</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
