@@ -24,7 +24,7 @@
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ivory);
     font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   ::selection{background:var(--gold);color:#171310}
   h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:600;line-height:1.03;margin:0}
@@ -819,6 +819,27 @@
     .hero-outline-name{font-size:11vw}
   }
 @media (max-width:680px){.hero-bottom{padding-right:74px}.hero-outline-name{font-size:10.2vw}}
+
+  /* ===== Nine-tail wolf: changes through the whole scroll ===== */
+  .fox-tails{z-index:3;pointer-events:none}
+  .fox-tails path{stroke:var(--gold);stroke-width:3;
+    filter:drop-shadow(0 0 5px rgba(201,162,75,.55))}
+  .fox-img{z-index:1}
+  .fox-mask{z-index:2}
+  .kitsune-progress{width:min(300px,60vw);height:1px;margin-top:26px;
+    background:rgba(23,19,16,.22);transition:background .6s}
+  .kitsune-progress i{display:block;height:100%;width:0;
+    background:linear-gradient(90deg,var(--gold-deep),var(--gold2))}
+  .kitsune-scroll .micro,.kitsune-scroll .k-block h2,.kitsune-scroll .k-block p,
+  .kitsune-scroll .k-mark,.kitsune-scroll .k-skills{transition:color .6s var(--ease)}
+  .kitsune-scroll.k-dark{color:var(--ivory)}
+  .kitsune-scroll.k-dark .kitsune-top .micro{color:var(--muted)}
+  .kitsune-scroll.k-dark .kitsune-top .kanji,
+  .kitsune-scroll.k-dark .k-block .k-mark .kanji{color:var(--gold2)}
+  .kitsune-scroll.k-dark .k-mark{color:var(--muted)}
+  .kitsune-scroll.k-dark .k-block p{color:#cfc6b6}
+  .kitsune-scroll.k-dark .k-block .k-skills{color:var(--ivory)}
+  .kitsune-scroll.k-dark .kitsune-progress{background:rgba(242,237,228,.22)}
 </style>
 </head>
 <body>
@@ -1087,6 +1108,7 @@
           <p>Each tail earned — on purpose. One discipline guiding them all.</p>
         </div>
       </div>
+      <div class="kitsune-progress" aria-hidden="true"><i id="kitsuneProgress"></i></div>
     </div>
   </section>
 
@@ -1931,6 +1953,7 @@
   var statueImgs = document.querySelectorAll("[data-statue]");
   var numbersSection = document.getElementById("numbers");
   var foxMask = document.getElementById("foxMask");
+  var kitsuneProgress = document.getElementById("kitsuneProgress");
   var journeyGiant = document.getElementById("journeyGiant");
   var jBlocks = document.querySelectorAll("[data-journey]");
   var jDots = document.querySelectorAll(".journey-dots i");
@@ -1977,24 +2000,43 @@
       if (handGiant) handGiant.style.transform = "translateX(" + ((.5 - hp) * 160) + "px)";
       if (handProgress) handProgress.style.width = (hp * 100) + "%";
     }
-    /* Kitsune morph */
+    /* Nine-tail wolf: pinned, and changing through the whole scroll —
+       gold tails draw one by one, the ink wolf grows and turns gold,
+       morphs into the kitsune mask by two-thirds, then holds its final
+       form (still slowly zooming) for the last stretch. The ivory
+       ground darkens with it into the black journey chapter. */
     if (kitsuneSection && foxImg) {
       var kp = sectionProgress(kitsuneSection);
-      var foxMorph = clamp01((kp - .58) / .3);   /* ink fox -> kitsune mask, frame by frame */
+      var foxMorph = clamp01((kp - .3) / .38);
       var foxSmooth = foxMorph * foxMorph * (3 - 2 * foxMorph);
-      foxImg.style.transform = "scale(" + (1.04 - kp * .16 + foxSmooth * .1) + ") rotate(" + (kp * -2.5) + "deg) translateY(" + (kp * -14) + "px)";
+      var foxHold = clamp01((kp - .68) / .32);
+      foxImg.style.transform = "scale(" + (1.02 + kp * .24 - foxSmooth * .08) +
+        ") rotate(" + (-2 + kp * 3.5) + "deg) translateY(" + (kp * -20) + "px)";
       foxImg.style.opacity = 1 - foxSmooth;
-      foxImg.style.filter = "sepia(.55) hue-rotate(8deg) saturate(1.15) contrast(" + (1 + kp * .3) + ") blur(" + (foxSmooth * 5) + "px)";
+      foxImg.style.filter = "sepia(" + (.35 + kp * .45) + ") hue-rotate(8deg) saturate(" +
+        (1.05 + kp * .5) + ") contrast(" + (1 + kp * .35) + ") brightness(" +
+        (1 + kp * .05) + ") blur(" + (foxSmooth * 6) + "px)";
       if (foxMask) {
         foxMask.style.opacity = foxSmooth;
-        foxMask.style.transform = "scale(" + (1.14 - foxSmooth * .14) + ") rotate(" + ((1 - foxSmooth) * 3) + "deg)";
-        foxMask.style.filter = "sepia(.72) hue-rotate(6deg) saturate(1.25) blur(" + ((1 - foxSmooth) * 6) + "px)";
+        foxMask.style.transform = "scale(" + (1.18 - foxSmooth * .18 + foxHold * .07) +
+          ") rotate(" + ((1 - foxSmooth) * 4 - foxHold * 1.5) + "deg) translateY(" +
+          (foxHold * -10) + "px)";
+        foxMask.style.filter = "sepia(.72) hue-rotate(6deg) saturate(1.25) brightness(" +
+          (.92 + foxSmooth * .16) + ") blur(" + ((1 - foxSmooth) * 7) + "px)";
       }
       foxPaths.forEach(function(path, i){
-        var local = clamp01(kp * 1.7 - i * .07);
+        var local = clamp01((kp - i * .075) / .34);
         path.style.strokeDashoffset = foxLens[i] * (1 - local);
-        path.style.opacity = local * .75;
+        path.style.opacity = local * .9;
       });
+      var bgP = clamp01((kp - .34) / .4);
+      var bgS = bgP * bgP * (3 - 2 * bgP);
+      kitsuneSection.style.backgroundColor = "rgb(" +
+        Math.round(244 + (10 - 244) * bgS) + "," +
+        Math.round(238 + (9 - 238) * bgS) + "," +
+        Math.round(225 + (8 - 225) * bgS) + ")";
+      kitsuneSection.classList.toggle("k-dark", kp > .58);
+      if (kitsuneProgress) kitsuneProgress.style.width = (kp * 100) + "%";
       var movement = Math.min(3, Math.floor(kp * 4));
       kBlocks.forEach(function(block, i){
         if (block) block.classList.toggle("on", i === movement);
