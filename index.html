@@ -827,7 +827,6 @@
     .hero-stage img{height:88svh}
     .hero-outline-name{font-size:11vw}
   }
-@media (max-width:680px){.hero-bottom{padding-right:74px}.hero-outline-name{font-size:10.2vw}}
 
   /* ===== Nine-tail wolf: changes through the whole scroll ===== */
   .fox-tails{z-index:3;pointer-events:none}
@@ -882,6 +881,37 @@
     .manifesto-cta .hero-ctas{flex-wrap:wrap}
     .manifesto-cta .hero-ctas .btn{flex:1 1 42%}
   }
+
+  /* ===== Hero name: full SAYED AQIB on screen, centred, clear of the edges =====
+     Sized in vw so the whole name (incl. the 00) always fits the width with
+     margin to spare; symmetric side padding keeps it truly centred, and the
+     bottom padding lifts the baseline — Q tail included — clear of the screen
+     edge, the phone's bottom bar and, on mobile, the round audio button. */
+  .hero-bottom{padding-left:28px;padding-right:28px;
+    padding-bottom:calc(46px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .hero-outline-name{font-size:clamp(2.4rem,8vw,7.2rem);line-height:1.12;
+    letter-spacing:.01em;padding:.05em .1em .24em;
+    -webkit-text-stroke:1px rgba(242,237,228,.68)}
+  .hero-zero{vertical-align:.95em}
+  @media (max-width:680px){
+    .hero-bottom{padding-left:16px;padding-right:16px;
+      padding-bottom:calc(98px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .hero-outline-name{font-size:11vw;padding-bottom:.26em}
+  }
+
+  /* Chapter 01 name: one full line on every screen — vw-sized so SAYED AQIB
+     never wraps or runs past the wrap, and no scroll drift pushing it off. */
+  .manifesto-name{font-size:clamp(2.6rem,11vw,9rem);line-height:1.05;
+    white-space:nowrap;padding-bottom:.14em;transform:none}
+  @media (max-width:680px){ .manifesto-name{white-space:nowrap} }
+
+  /* Project GitHub links */
+  .project .p-link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;
+    min-height:44px;padding:6px 2px;color:var(--gold2);font-weight:700;
+    font-size:.9rem;letter-spacing:.04em;text-decoration:none}
+  .project .p-link:hover{text-decoration:underline;text-underline-offset:4px}
+  .project .p-link svg{transition:transform .35s var(--ease)}
+  .project .p-link:hover svg{transform:translate(3px,-3px)}
 </style>
 </head>
 <body>
@@ -969,7 +999,7 @@
         </div>
         <span class="big-num" aria-hidden="true">01</span>
       </div>
-      <p class="manifesto-name" data-giant="-1" aria-hidden="true"><span class="fill">Sayed</span> <span class="gold">Aqib</span></p>
+      <p class="manifesto-name" aria-hidden="true"><span class="fill">Sayed</span> <span class="gold">Aqib</span></p>
       <h2 class="pulled reveal">Where the path began. <span class="kanji" aria-hidden="true">志</span></h2>
       <p class="statement" id="statement">Statistics taught me to question. Intelligence taught me to build. Between the two, I found the work I want to spend my life on — systems that learn, explain themselves, and earn their decisions.</p>
 
@@ -1319,7 +1349,7 @@
         <span class="big-num" aria-hidden="true">03</span>
       </div>
       <h2 class="reveal">Systems, not <span class="serif-i">experiments.</span></h2>
-      <p class="section-intro reveal" data-delay="1">Every project below was taken past the notebook — evaluated, explained and deployed behind a real interface.</p>
+      <p class="section-intro reveal" data-delay="1">Selected systems from GitHub and professional work — GenAI, machine learning and analytics, each taken past the notebook into a usable interface or pipeline.</p>
 
       <div class="filters reveal" role="group" aria-label="Filter projects">
         <button class="filter-btn" data-filter="all" aria-pressed="true">All work</button>
@@ -1349,40 +1379,60 @@
         <article class="project reveal" data-cat="data" data-tilt="5">
           <span class="p-num">No. 02</span>
           <h3>Business Analytics Dashboard — Hayah Care</h3>
-          <p>An end-to-end executive analytics dashboard: revenue, CAC, CLV, ROAS and repeat purchase rate, plus a Meta Ads budget-management module. Built on realistic synthetic sales, customer and ads data modelled on a D2C brand, with KPI logic defined from first principles.</p>
-          <div class="tags"><span class="tag">Power BI</span><span class="tag">SQL</span><span class="tag">KPI Design</span><span class="tag">Meta Ads</span></div>
+          <p>A growth analytics dashboard for a D2C nutrition brand, built to answer where the money goes, where customers drop off, whether they come back, and how to spend on ads. Six screens — overview, unit economics, funnel, retention, keywords and Meta Ads ROAS with scale / hold / cut recommendations — with every metric computed in tested Python and served to a React frontend.</p>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">DuckDB</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">KPI Design</span><span class="tag">Meta Ads</span></div>
+          <a class="p-link" href="https://github.com/sayed-aqib/Business-Analytics-Dashboard-Hayah-Care-D2C-nutrition-brand-" target="_blank" rel="noopener">View on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a>
         </article>
 
         <article class="project reveal" data-delay="1" data-cat="nlp" data-tilt="5">
           <span class="p-num">No. 03</span>
           <h3>AI Chatbot with Google Gemini</h3>
-          <p>An AI-powered conversational assistant built in Python on the Gemini API — intelligent, context-aware responses behind a clean, user-friendly interface, with environment variables managed securely and version control on GitHub.</p>
-          <div class="tags"><span class="tag">Gemini API</span><span class="tag">Python</span><span class="tag">Prompt Engineering</span></div>
+          <p>AuraChat AI — a premium chatbot dashboard for Google&rsquo;s Gemini models, built with vanilla JavaScript. Multiple chat threads, voice input and spoken replies through the Web Speech API, Markdown rendering with code highlighting, and copy / export of conversations, all behind a responsive glassmorphic interface.</p>
+          <div class="tags"><span class="tag">Gemini API</span><span class="tag">JavaScript</span><span class="tag">Web Speech API</span><span class="tag">Prompt Engineering</span></div>
+          <a class="p-link" href="https://github.com/sayed-aqib/ai-chatbot" target="_blank" rel="noopener">View on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a>
         </article>
 
-        <article class="project reveal" data-cat="ml" data-tilt="5">
+        <article class="project reveal" data-cat="nlp" data-tilt="5">
           <span class="p-num">No. 04</span>
-          <h3>Airline Ticket Price Prediction</h3>
-          <p>A machine-learning model predicting Indian domestic flight fares from airline, route, departure time, duration, stops and booking window — helping travellers choose cost-effective bookings and plan price-optimised trips.</p>
-          <div class="tags"><span class="tag">Scikit-Learn</span><span class="tag">Regression</span><span class="tag">Feature Engineering</span></div>
+          <h3>Email Automation with Gemini</h3>
+          <p>Professional emails generated from a short prompt — outreach, follow-ups, notifications and customer communication — using Google Gemini. A Streamlit interface for drafting and review, with SMTP support to send the finished email, in clean modular Python.</p>
+          <div class="tags"><span class="tag">Gemini API</span><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">SMTP</span><span class="tag">Automation</span></div>
+          <a class="p-link" href="https://github.com/sayed-aqib/email-automation-gemini" target="_blank" rel="noopener">View on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a>
         </article>
 
         <article class="project reveal" data-delay="1" data-cat="ml" data-tilt="5">
           <span class="p-num">No. 05</span>
-          <h3>Music Genre Classification</h3>
-          <p>An AI model that recognises genre — rock, jazz, classical, pop, hip hop — from the audio itself, with features engineered from rhythm, tempo and melody to lift classification performance.</p>
-          <div class="tags"><span class="tag">Audio Features</span><span class="tag">Classification</span><span class="tag">Python</span></div>
+          <h3>Airline Ticket Price Prediction</h3>
+          <p>A regression model that estimates airline ticket prices in advance from airline, route, journey details and stops — helping travellers make informed, cost-effective booking decisions. Saved label and one-hot encoders plus a feature scaler keep preprocessing identical between training and inference.</p>
+          <div class="tags"><span class="tag">Scikit-Learn</span><span class="tag">Regression</span><span class="tag">Pandas</span><span class="tag">Feature Engineering</span></div>
+          <a class="p-link" href="https://github.com/sayed-aqib/Airline-Ticket-Price-Prediction" target="_blank" rel="noopener">View on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a>
         </article>
 
         <article class="project reveal" data-cat="ml" data-tilt="5">
           <span class="p-num">No. 06</span>
+          <h3>Music Genre Classification</h3>
+          <p>An AI model that recognises genre — rock, jazz, classical, pop, hip hop — from the audio itself, with features engineered from rhythm, tempo and melody to lift classification performance.</p>
+          <div class="tags"><span class="tag">Audio Features</span><span class="tag">Classification</span><span class="tag">Python</span></div>
+          <a class="p-link" href="https://github.com/sayed-aqib/music_genre" target="_blank" rel="noopener">View on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a>
+        </article>
+
+        <article class="project reveal" data-delay="1" data-cat="data" data-tilt="5">
+          <span class="p-num">No. 07</span>
+          <h3>Monthly Sales Forecast</h3>
+          <p>Sales forecasting that starts where business data actually lives: raw transactions. The system auto-detects the date and sales columns, aggregates transactions into a clean monthly time series, and prepares it for forecasting — built for revenue trend analysis, monthly planning and reporting.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Time Series</span><span class="tag">Forecasting</span><span class="tag">Sales Analytics</span></div>
+          <a class="p-link" href="https://github.com/sayed-aqib/sales-forecast-monthly" target="_blank" rel="noopener">View on GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7m0 0H8m9 0v9"/></svg></a>
+        </article>
+
+        <article class="project reveal" data-cat="ml" data-tilt="5">
+          <span class="p-num">No. 08</span>
           <h3>Stroke Prediction</h3>
           <p>A predictive classification model for stroke risk, built with the same discipline as the rest of the portfolio: careful data preparation, honest evaluation and interpretable results.</p>
           <div class="tags"><span class="tag">Healthcare ML</span><span class="tag">Classification</span></div>
         </article>
 
         <article class="project reveal" data-delay="1" data-cat="data" data-tilt="5">
-          <span class="p-num">No. 07</span>
+          <span class="p-num">No. 09</span>
           <h3>SalesIQ</h3>
           <p>Sales analytics that turns raw transaction data into a clear picture of performance — the reporting layer between the numbers a business has and the decisions it needs to make.</p>
           <div class="tags"><span class="tag">Sales Analytics</span><span class="tag">Dashboards</span></div>
