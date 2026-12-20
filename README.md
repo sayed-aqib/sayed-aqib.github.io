@@ -1,35 +1,26 @@
 # Sayed Aqib — Portfolio
 
-Static site, no build step. Three files: `index.html`, `styles.css`, `main.js`.
+[Public site](https://sayed-aqib.github.io/) · [Source](https://github.com/sayed-aqib/sayed-aqib.github.io)
 
-## Deploy to GitHub Pages
+This static GitHub Pages site has no build step. Open `index.html` in a browser for a local preview.
 
-1. Create a new GitHub repository (or reuse an existing one), e.g. `sayed-aqib/portfolio`.
-2. From this folder, push the three files (plus this README) to the repo's default branch:
+- `index.html` contains the chapters, projects, experience and contact links.
+- `styles.css` handles layout, typography, motion preferences and print styles.
+- `main.js` adds chapter tracking, the portrait reveal, opt-in audio, project filters, journey controls and the call request calendar.
+- `assets/` contains the images, audio, SVGs, fonts and font licenses. Keep this directory beside the three site files when deploying.
 
-   ```bash
-   git init
-   git add index.html styles.css main.js README.md
-   git commit -m "Add portfolio site"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git push -u origin main
-   ```
+## Updating the portfolio
 
-3. On GitHub, open **Settings → Pages**.
-4. Under **Build and deployment**, set **Source** to `Deploy from a branch`, branch `main`, folder `/ (root)`.
-5. Save. GitHub will publish the site at `https://<your-username>.github.io/<your-repo>/` within a minute or two.
+Use the existing project categories `nlp`, `ml` and `data` for the filters. Include a GitHub link only when there is a public repository for the project.
 
-If you want the site at the root of your GitHub Pages user domain (`https://<your-username>.github.io/`), name the repository `<your-username>.github.io` instead and push to `main` — no folder selection needed.
+Call requests open a prefilled email draft. The site uses India time and offers dates from the next day, excluding Sundays. The available times are listed in `setupBooking` in `main.js`. Each service link’s `data-book-purpose` must match its corresponding button’s `data-purpose`. Requests need confirmation by email. The site has no live calendar integration.
 
-## Filling in project links
+The Japanese font file contains only the characters used for the chapter artwork. Include any additional characters in the subset when changing the labels.
 
-Every project card has `data-github` / `data-demo` link placeholders marked with `TODO` comments in `index.html`. Search for `TODO` and replace the `href="#"` with the real repository and live-demo URLs as they become available — remove the `aria-disabled="true"` attribute once a real link is in place.
+## Checks before publishing
 
-## Local preview
-
-No server or build step required — open `index.html` directly in a browser, or serve the folder with any static server (e.g. `npx serve .`) if you want clean relative-path behavior.
-
----
-
-**What I'd cut if I had to remove one thing:** the Hayah Care sample-dashboard mockup. It's the least load-bearing visual on the page — the project reads fine as a text description of the architecture and metric set, and the mock numbers, even clearly labeled as synthetic, are the one thing on the page that could be misread at a glance. Everything else (the flagship case study, the project grid, skills, certifications) is direct evidence; that one's decoration.
+- Try the menu with a keyboard and a phone. Check the home, work and contact links.
+- Check that swiping scrolls, tapping reveals the portrait, and audio starts only after enabling sound.
+- Filter the nine projects, expand a skills group and move through the four journey entries.
+- Select a service, change the month and time, and check the recipient and details in the draft.
+- Check that the content is readable with reduced motion enabled and JavaScript disabled.
