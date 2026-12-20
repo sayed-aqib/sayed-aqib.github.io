@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0a0b">
   <title>Sayed Aqib — AI Engineer, Mentor &amp; Freelance Developer</title>
   <meta name="description" content="AI engineer at Novox Technology in Calicut, Kerala. Explore Sayed Aqib’s work in machine learning, NLP and analytics, mentoring, MERN websites and Flutter apps.">
   <meta name="author" content="Sayed Aqib">
@@ -23,12 +24,25 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div id="progress" aria-hidden="true"></div>
+  <button type="button" class="overture" id="intro" aria-label="Skip introduction" hidden>
+    <span class="intro-id"><b class="kanji">零</b><span>Chapter<br>00 / Entering</span></span>
+    <span class="intro-name">Sayed Aqib<br>Portfolio / <span id="introYear">2026</span></span>
+    <span class="intro-count"><span id="introCount">000</span><small>%</small></span>
+    <span class="intro-skip">Skip intro ↗</span>
+  </button>
+  <canvas id="petals" aria-hidden="true"></canvas>
   <header id="nav" class="nav">
     <a class="brand" href="#top">
-      <span class="seal" aria-hidden="true">侍</span>
-      <span>Sayed Aqib<small>Portfolio / <span id="year">2026</span></small></span>
+      Sayed <span>Aqib</span>
+      <small>Portfolio / <span id="year">2026</span></small>
     </a>
-    <a class="contact-link" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+    <a class="work-link micro" href="#work">Work <span aria-hidden="true">↗</span></a>
+    <button id="motionToggle" type="button" aria-pressed="false" aria-label="Motion effects" hidden>
+      <svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M1 6h5m-6 4h5m-2 4h4M19 9a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"/>
+      </svg>
+      <span>Enable motion</span>
+    </button>
     <button id="audioToggle" class="circle audio" type="button" aria-label="Sound" aria-pressed="false" title="Enable sound" hidden>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M11 5 6 9H3v6h3l5 4z"/>
@@ -67,52 +81,88 @@
 
   <main id="main">
     <section class="hero" id="top" aria-label="Introduction">
-      <div class="sun" aria-hidden="true"></div>
-      <div class="ribbon ribbon-ink" aria-hidden="true">
-        <span>Machine learning <b>智</b> Data science <b>技</b> Analytics <b>数</b> Generative AI <b>智</b> Data science <b>技</b> Machine learning <b>数</b> Analytics <b>智</b> Generative AI <b>技</b></span>
-      </div>
-      <div class="ribbon ribbon-gold" aria-hidden="true">
-        <span>AI engineer <b>侍</b> Mentor <b>師</b> Freelance developer <b>匠</b> AI engineer <b>侍</b> Mentor <b>師</b> Freelance developer <b>匠</b> AI engineer <b>侍</b> Mentor <b>師</b> Freelance developer <b>匠</b></span>
-      </div>
-      <!-- Both portrait photographs share the same 600 by 800 silhouette. -->
-      <svg width="0" height="0" aria-hidden="true" class="clip-defs">
-        <defs>
-          <clipPath id="silhouette" clipPathUnits="objectBoundingBox">
-            <path transform="scale(.001666667 .00125)" d="M0 630 Q20 548 69 532 L154 478 L150 464 L130 470 L128 467 L147 452 L23 242 Q27 231 51 222 L177 429 L199 421 L201 426 L187 439 L195 453 L226 425 Q242 398 235 379 L216 321 Q198 326 196 314 L187 267 L189 244 L193 240 Q186 226 192 188 Q198 142 232 120 Q250 108 271 103 Q278 83 293 83 Q319 83 328 104 Q399 125 404 200 L411 236 Q423 239 413 287 L410 309 Q408 316 390 315 Q386 339 377 353 L377 391 L400 421 L429 446 L435 435 L420 422 L423 418 L443 426 L553 224 Q574 228 582 240 L473 441 L490 457 L488 461 L468 455 L463 468 L499 488 L570 526 Q587 539 600 570 V800 H0Z"/>
-          </clipPath>
-        </defs>
+      <svg class="wind" viewBox="0 0 1400 800" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+        <path d="M-100 100C300 60 510 250 930 140S1250 160 1550 120M-100 190Q330 280 620 210T1500 245M-100 380C370 230 550 415 890 335S1250 420 1510 295M-100 490C400 590 930 290 1490 455M-100 650C280 580 970 550 1510 640"/>
       </svg>
-      <div class="hero-stage" id="heroStage">
-        <img src="assets/samurai.jpg" alt="Sayed Aqib wearing a white samurai mask" width="600" height="800" fetchpriority="high">
-        <img class="unmasked" src="assets/unmasked.jpg" alt="" width="600" height="800" fetchpriority="low">
+      <div class="tapes" aria-hidden="true">
+        <div class="ribbon ribbon-ink">
+          <span>Machine learning <b>智</b> Data science <b>技</b> Analytics <b>数</b> Generative AI <b>智</b> Data science <b>技</b> Machine learning <b>数</b> Analytics <b>智</b> Generative AI <b>技</b></span>
+        </div>
+        <div class="ribbon ribbon-red">
+          <span>AI engineer <b>侍</b> Mentor <b>師</b> Freelance developer <b>匠</b> AI engineer <b>侍</b> Mentor <b>師</b> Freelance developer <b>匠</b> AI engineer <b>侍</b> Mentor <b>師</b> Freelance developer <b>匠</b></span>
+        </div>
       </div>
-      <div class="petals" aria-hidden="true">
-        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <h1 class="hero-title">Sayed Aqib</h1>
+      <div class="hero-stage" id="heroStage">
+        <img id="warrior" src="assets/warrior.webp" alt="Sayed Aqib wearing a black samurai mask" width="1536" height="1024" fetchpriority="high">
+        <div class="unmasked" aria-hidden="true">
+          <img src="assets/warrior.webp" alt="" width="1536" height="1024">
+        </div>
+        <svg class="reveal-edge" viewBox="0 0 768 1024" aria-hidden="true">
+          <defs>
+            <mask id="portraitAlpha" maskUnits="userSpaceOnUse" mask-type="alpha" x="0" y="0" width="768" height="1024">
+              <image href="assets/warrior.webp" width="1536" height="1024" />
+            </mask>
+            <clipPath id="revealClip" clipPathUnits="objectBoundingBox">
+              <path id="revealPath" transform="scale(.001302083333 .0009765625)"></path>
+            </clipPath>
+          </defs>
+          <path id="ember" mask="url(#portraitAlpha)" fill="none" stroke="currentColor" stroke-width="2.5"></path>
+        </svg>
       </div>
       <button class="reveal-button" id="maskToggle" type="button" aria-pressed="false" hidden>
         <span class="reveal-ring" aria-hidden="true"></span>
         <span id="maskToggleLabel">Tap to reveal</span>
       </button>
-      <div class="hero-title">
-        <h1>Sayed Aqib</h1>
-        <p>AI Engineer <span>✦</span> Mentor <span>✦</span> Freelance Developer</p>
-      </div>
+      <p class="roles">AI Engineer <span>✦</span> Mentor <span>✦</span> Freelance Developer</p>
+      <a class="work-link micro" href="#work">Work <span aria-hidden="true">↗</span></a>
+      <a class="contact-link micro" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
       <a class="scroll-link micro" href="#about" aria-label="Scroll to About">Scroll <span aria-hidden="true">↓</span></a>
     </section>
 
     <section id="about" class="section">
       <div class="wrap">
-        <h2 class="chapter"><span class="kanji" aria-hidden="true">一</span> About <span>01</span></h2>
-        <p class="statement">Statistics taught me to <em>question.</em> AI taught me to <em>build.</em> I bring the two together in systems that can explain their decisions.</p>
+        <h2 class="chapter"><span class="kanji" aria-hidden="true">一</span> My approach <span>01</span></h2>
+        <p class="statement">Statistics taught me to <em>question.</em> AI taught me to <em>build.</em> I bring them together to make predictions people can <em>understand.</em></p>
+        <p class="byline micro">Sayed Aqib <span class="kanji" aria-hidden="true">侍</span> Calicut, Kerala</p>
+      </div>
+    </section>
+
+    <div class="interlude">
+      <div class="duel">
+        <div class="sword-type" aria-hidden="true">Measure × Train × Test × Measure × Train × Test</div>
+        <section id="hand">
+          <img src="assets/sword.jpg" width="600" height="800" alt="A hand gripping a katana" loading="lazy">
+          <div>
+            <span class="micro">The craft</span>
+            <h2>Measure. Train. <em>Test.</em></h2>
+            <p>For each prediction, I want to know what drove it and where the model might be wrong.</p>
+          </div>
+        </section>
+        <section id="alive">
+          <img src="assets/dragon.jpg" width="600" height="800" alt="A dragon coiling above a white wolf" loading="lazy">
+          <div>
+            <span class="micro">Dragon &amp; wolf</span>
+            <h2>Ambition takes <em>patience.</em></h2>
+            <p>Every model I build gives me a new question to bring back to my students.</p>
+          </div>
+        </section>
+        <span class="blade-flash" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <section class="section" id="profile">
+      <div class="wrap">
+        <div class="chapter"><span class="kanji" aria-hidden="true">侍</span> About me</div>
         <div class="about-grid">
           <figure class="portrait">
             <img src="assets/portrait.jpg" alt="Sayed Aqib in a black suit and white shirt" width="800" height="800" loading="lazy">
             <figcaption class="micro">Sayed Aqib <span>Calicut, Kerala</span></figcaption>
           </figure>
           <div class="about-copy">
-            <h3>Behind the <em>mask.</em></h3>
-            <p>I’m an AI engineer at <strong>Novox Technology</strong> in Calicut. I take machine learning projects from cleaning data and training models to explaining predictions and building the interfaces people use.</p>
-            <p>My background is in applied statistics and data science at the University of Calicut. I also mentor students and build websites with the MERN stack and mobile apps with Flutter.</p>
+            <h2>Behind the <em>mask.</em></h2>
+            <p>I’m an AI engineer at <strong>Novox Technology</strong> in Calicut. I clean data, train models and build interfaces that show people why a model made a prediction.</p>
+            <p>I studied applied statistics and data science at the University of Calicut. I also mentor students and build websites with the MERN stack and mobile apps with Flutter.</p>
             <div class="actions">
               <a class="btn btn-solid" href="#work">View my work ↓</a>
               <a class="btn btn-line" href="#services">Mentoring &amp; freelance</a>
@@ -125,28 +175,9 @@
         </div>
       </div>
     </section>
-
-    <div class="interlude">
-      <section id="alive">
-        <img src="assets/dragon.jpg" width="600" height="800" alt="A dragon coiling above a white wolf" loading="lazy">
-        <div>
-          <span class="micro">Dragon &amp; wolf</span>
-          <h2>Ambition takes <em>patience.</em></h2>
-          <p>My roots are in Calicut. Every model I build gives me a new question to bring back to my students.</p>
-        </div>
-      </section>
-      <section id="hand">
-        <img src="assets/sword.jpg" width="600" height="800" alt="A hand gripping a katana" loading="lazy">
-        <div>
-          <span class="micro">The craft</span>
-          <h2>Measure. Train. <em>Test.</em></h2>
-          <p>For each prediction, I want to know what drove it and where the model might be wrong.</p>
-        </div>
-      </section>
-    </div>
     <section class="section" id="numbers">
       <div class="wrap">
-        <h2 class="micro">By the numbers</h2>
+        <h2 class="chapter"><span class="kanji" aria-hidden="true">数</span> By the numbers</h2>
         <dl class="stats">
           <div><dt>82.8<em>%</em></dt><dd>DistilBERT classification accuracy in five-fold cross-validation</dd></div>
           <div><dt>10<em>+</em></dt><dd>KPIs tracked in the HayahCare executive dashboard</dd></div>
@@ -608,10 +639,13 @@
         </div>
       </div>
     </section>
+    <a class="contact-band" href="#contact" aria-label="Get in touch">
+      <span aria-hidden="true">Get in touch ↗ <i>Get in touch ↗</i> Get in touch ↗ <i>Get in touch ↗</i></span>
+    </a>
     <section class="section" id="contact">
       <div class="wrap">
         <div class="chapter"><span class="kanji" aria-hidden="true">七</span> Contact <span>07</span></div>
-        <h2>Let’s <em>talk.</em></h2>
+        <h2>Let’s talk about <em>your project.</em></h2>
         <p class="contact-intro">Get in touch about mentoring, websites, Flutter apps or AI and data projects.</p>
         <div class="book" id="book" hidden>
           <div class="book-head">
