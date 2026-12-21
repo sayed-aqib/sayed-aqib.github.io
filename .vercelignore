@@ -1,0 +1,13 @@
+# GitHub Pages redirect and original artwork. Next.js uses app/ and public/.
+index.html
+_config.yml
+assets/
+public/ambient.mp3
+
+# Local builds and machine-specific files.
+out/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+*.log
