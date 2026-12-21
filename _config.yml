@@ -1,0 +1,17 @@
+# GitHub Pages only serves the redirect. Vercel builds the portfolio.
+exclude:
+  - app
+  - assets
+  - components
+  - data
+  - lib
+  - public
+  - node_modules
+  - out
+  - AGENTS.md
+  - README.md
+  - next.config.ts
+  - package.json
+  - package-lock.json
+  - postcss.config.mjs
+  - tsconfig.json

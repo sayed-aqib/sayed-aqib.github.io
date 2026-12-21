@@ -1,0 +1,397 @@
+{
+  "projects": [
+    {
+      "title": "Legal Clause Risk Analyzer",
+      "category": "nlp",
+      "summary": "I fine-tuned DistilBERT to classify legal clauses into 10 risk categories. It achieved 82.8% accuracy in five-fold cross-validation. SHAP identifies the features behind each prediction, and Gemini explains the risk in plain language. I deployed it in Streamlit and built a React application with a FastAPI backend.",
+      "href": null,
+      "tags": [
+        "DistilBERT",
+        "SHAP",
+        "Gemini API",
+        "FastAPI",
+        "React",
+        "Streamlit"
+      ],
+      "highlight": "DistilBERT classified clauses into 10 risk categories with 82.8% accuracy in five-fold cross-validation. SHAP and Gemini explain each result.",
+      "id": "legal-risk"
+    },
+    {
+      "title": "Business Analytics Dashboard — Hayah Care",
+      "category": "data",
+      "summary": "I generated synthetic sales, customer and advertising data to model a nutrition brand. Six views track revenue, acquisition cost, lifetime value, return on ad spend and repeat purchases. The Meta Ads budget view compares campaign spend and cost per purchase.",
+      "href": "https://github.com/sayed-aqib/Business-Analytics-Dashboard-Hayah-Care-D2C-nutrition-brand-",
+      "tags": [
+        "FastAPI",
+        "DuckDB",
+        "React",
+        "TypeScript",
+        "KPI Design",
+        "Meta Ads"
+      ],
+      "highlight": "A dashboard for sales, repeat purchases and Meta Ads budgets, built with synthetic customer and campaign data.",
+      "id": "hayah-dashboard"
+    },
+    {
+      "title": "AI Chatbot with Google Gemini",
+      "category": "nlp",
+      "summary": "AuraChat supports multiple conversations with Gemini, spoken questions and replies, Markdown with code highlighting, and chat exports.",
+      "href": "https://github.com/sayed-aqib/ai-chatbot",
+      "tags": [
+        "Gemini API",
+        "JavaScript",
+        "Web Speech API",
+        "Prompt Engineering"
+      ],
+      "highlight": "AuraChat supports voice, conversation history, code highlighting and chat exports.",
+      "id": "gemini-chat"
+    },
+    {
+      "title": "Email Automation with Gemini",
+      "category": "nlp",
+      "summary": "A Streamlit app that turns a short prompt into an email draft with Gemini. Users can review and edit the message before sending it through SMTP.",
+      "href": "https://github.com/sayed-aqib/email-automation-gemini",
+      "tags": [
+        "Gemini API",
+        "Python",
+        "Streamlit",
+        "SMTP",
+        "Automation"
+      ],
+      "highlight": "Draft and edit emails with Gemini, then send them through SMTP from a Streamlit app.",
+      "id": "email-automation"
+    },
+    {
+      "title": "Airline Ticket Price Prediction",
+      "category": "ml",
+      "summary": "A regression model estimates Indian domestic flight fares from the airline, route, departure time, duration, stops and booking time. Saved encoders and a scaler keep preprocessing consistent between training and inference.",
+      "href": "https://github.com/sayed-aqib/Airline-Ticket-Price-Prediction",
+      "tags": [
+        "Scikit-Learn",
+        "Regression",
+        "Pandas",
+        "Feature Engineering"
+      ],
+      "highlight": "A regression model estimates domestic fares in India from the route, airline, departure time, duration and stops.",
+      "id": "flight-fares"
+    },
+    {
+      "title": "Music Genre Classification",
+      "category": "ml",
+      "summary": "An AI model that recognises genre — rock, jazz, classical, pop, hip hop — from the audio itself, with features engineered from rhythm, tempo and melody to lift classification performance.",
+      "href": "https://github.com/sayed-aqib/music_genre",
+      "tags": [
+        "Audio Features",
+        "Classification",
+        "Python"
+      ],
+      "highlight": "An audio classifier uses rhythm, tempo and melody to distinguish genres such as jazz, rock and hip-hop.",
+      "id": "music-genre"
+    },
+    {
+      "title": "Monthly Sales Forecast",
+      "category": "data",
+      "summary": "A forecasting pipeline that detects date and sales columns, aggregates transactions into monthly totals and prepares a time series for revenue planning.",
+      "href": "https://github.com/sayed-aqib/sales-forecast-monthly",
+      "tags": [
+        "Python",
+        "Time Series",
+        "Forecasting",
+        "Sales Analytics"
+      ],
+      "highlight": "A Python pipeline groups transactions by month to forecast sales.",
+      "id": "sales-forecast"
+    },
+    {
+      "title": "Stroke Prediction",
+      "category": "ml",
+      "summary": "A classification project exploring stroke risk, with a focus on data preparation, model evaluation and interpretable results.",
+      "href": null,
+      "tags": [
+        "Healthcare ML",
+        "Classification"
+      ],
+      "highlight": "A classification study focused on preparing data, evaluating predictions and interpreting the results.",
+      "id": "stroke-prediction"
+    },
+    {
+      "title": "SalesIQ",
+      "category": "data",
+      "summary": "A sales dashboard that turns transaction records into reports for tracking business performance.",
+      "href": null,
+      "tags": [
+        "Sales Analytics",
+        "Dashboards"
+      ],
+      "highlight": "A reporting dashboard for tracking sales performance from transaction records.",
+      "id": "salesiq"
+    }
+  ],
+  "experience": [
+    {
+      "title": "AI Engineer",
+      "org": "Novox Technology",
+      "dates": "Present · Calicut, Kerala",
+      "points": [
+        "I build machine learning and language models in Python and deploy them through FastAPI, React and Streamlit.",
+        "I prepare datasets, engineer features and evaluate how well models perform and explain their predictions.",
+        "I develop NLP and generative AI features and connect them to user interfaces."
+      ],
+      "tags": [
+        "AI Engineering",
+        "Machine Learning",
+        "NLP & GenAI",
+        "Python",
+        "FastAPI"
+      ],
+      "id": "novox"
+    },
+    {
+      "title": "Business Analyst",
+      "org": "HayahCare Foods",
+      "dates": "Jun 2026 – Present · Hybrid, Kozhikode",
+      "points": [
+        "I built an executive dashboard tracking 10+ KPIs, including revenue growth, customer acquisition cost, lifetime value, return on ad spend and repeat purchase rate.",
+        "I built a Meta Ads budgeting module to track spending, return on ad spend and cost per purchase.",
+        "I worked with stakeholders to define the metrics, gather data and launch the dashboard in stages."
+      ],
+      "tags": [
+        "KPI Dashboards",
+        "Power BI",
+        "SQL",
+        "Meta Ads"
+      ],
+      "id": "hayahcare"
+    },
+    {
+      "title": "Data Science Intern",
+      "org": "Luminar Technolab",
+      "dates": "Sep 2024 – Apr 2025 · Kozhikode",
+      "points": [
+        "I built a predictive model in Python. I cleaned and explored the data, engineered features and evaluated the model.",
+        "My training covered data analysis, machine learning, neural networks (ANN and CNN) and Power BI."
+      ],
+      "tags": [
+        "Python",
+        "Machine Learning",
+        "ANN · CNN",
+        "Power BI"
+      ],
+      "id": "luminar"
+    },
+    {
+      "title": "Python Django Intern",
+      "org": "Avodha EduTech Pvt. Ltd.",
+      "dates": "Nov 2023 – Jan 2024 · Hybrid, Kochi",
+      "points": [
+        "I learned core Python and the Django web framework for building data-driven web applications."
+      ],
+      "tags": [
+        "Python",
+        "Django",
+        "Web Apps"
+      ],
+      "id": "avodha"
+    },
+    {
+      "title": "Mentor & Freelance Developer",
+      "org": "Independent",
+      "dates": "Present · Freelance & Remote",
+      "points": [
+        "I mentor students in data science and AI and build websites and mobile apps with the MERN stack and Flutter.",
+        "I teach statistics, Python, SQL, Power BI, machine learning, deep learning, NLP and generative AI through portfolio projects.",
+        "I build web apps with MongoDB, Express, React and Node.js and integrate APIs into Flutter apps for Android and iOS.",
+        "My freelance work also includes machine learning, NLP, generative AI, analytics dashboards and automation."
+      ],
+      "tags": [
+        "Mentoring",
+        "Data Science",
+        "Analytics",
+        "AI",
+        "MERN Stack",
+        "Flutter",
+        "Freelance"
+      ],
+      "id": "independent"
+    }
+  ],
+  "skills": [
+    {
+      "title": "NLP & GenAI",
+      "summary": "Fine-tuning transformer models, wiring LLM APIs into real products, and making every prediction explainable.",
+      "tags": [
+        "Hugging Face Transformers",
+        "DistilBERT Fine-Tuning",
+        "SHAP",
+        "Gemini API",
+        "Prompt Engineering",
+        "LLM Explanations"
+      ]
+    },
+    {
+      "title": "Machine & Deep Learning",
+      "summary": "Classical ML through neural networks — trained, cross-validated and evaluated with statistical rigour.",
+      "tags": [
+        "Python",
+        "PyTorch",
+        "Scikit-Learn",
+        "ANN · CNN · RNN",
+        "NumPy",
+        "Pandas"
+      ]
+    },
+    {
+      "title": "Data & Business Intelligence",
+      "summary": "From raw tables to boardroom dashboards — EDA, cleaning, KPI design and visual storytelling.",
+      "tags": [
+        "SQL — Joins · Subqueries · Window Functions",
+        "Power BI — DAX & Measures",
+        "Excel — Pivot Tables · VLOOKUP",
+        "Seaborn",
+        "EDA"
+      ]
+    },
+    {
+      "title": "Backend & Deployment",
+      "summary": "Models only matter when people can use them — APIs, interfaces and version-controlled delivery.",
+      "tags": [
+        "FastAPI",
+        "REST APIs",
+        "Node.js & Express",
+        "MongoDB",
+        "Streamlit",
+        "Django",
+        "Git & GitHub"
+      ]
+    },
+    {
+      "title": "Web & Mobile — MERN & Flutter",
+      "summary": "Freelance websites, web apps and mobile apps — full-stack builds taken from idea to deployed product.",
+      "tags": [
+        "MongoDB",
+        "Express",
+        "React",
+        "Node.js",
+        "Flutter",
+        "Dart",
+        "REST API Integration",
+        "Responsive UI"
+      ]
+    },
+    {
+      "title": "Mentorship — Data Science, Analytics & AI",
+      "summary": "Mentoring across the full field — concepts explained plainly, then proven in projects you build yourself.",
+      "tags": [
+        "Statistics",
+        "Python",
+        "SQL",
+        "Power BI",
+        "Machine Learning",
+        "Deep Learning",
+        "NLP & GenAI",
+        "Projects & Portfolio"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "title": "Mentorship — Data Science, Analytics & AI",
+      "summary": "One-to-one mentoring from statistics, Python, SQL and Power BI through machine learning, deep learning, NLP and GenAI. We’ll build projects together and practise presenting them in a portfolio.",
+      "purpose": "Mentoring — Data Science, Analytics & AI",
+      "tags": [
+        "Data Science",
+        "Analytics",
+        "AI & GenAI",
+        "Python",
+        "SQL",
+        "Power BI",
+        "ML Projects"
+      ]
+    },
+    {
+      "title": "Freelance Websites — MERN Stack",
+      "summary": "Websites and web apps built full-stack on MongoDB, Express, React and Node.js — business and portfolio sites, dashboards, REST APIs and data-driven interfaces, taken from first sketch to deployed product.",
+      "purpose": "Freelance website — MERN stack",
+      "tags": [
+        "MongoDB",
+        "Express",
+        "React",
+        "Node.js",
+        "REST APIs",
+        "Web Apps"
+      ]
+    },
+    {
+      "title": "Flutter Apps — Android & iOS",
+      "summary": "Cross-platform mobile apps in Flutter — one codebase for Android and iOS, clean responsive UI, API integration and the same care for detail as the rest of the work here.",
+      "purpose": "Flutter app",
+      "tags": [
+        "Flutter",
+        "Dart",
+        "Android",
+        "iOS",
+        "API Integration"
+      ]
+    },
+    {
+      "title": "AI & Data — Freelance Projects",
+      "summary": "Freelance machine learning, NLP and GenAI features, analytics and KPI dashboards, and automation — the systems from the chapters above, built for your problem.",
+      "purpose": "AI & Data project",
+      "tags": [
+        "Machine Learning",
+        "NLP & GenAI",
+        "Dashboards",
+        "Automation",
+        "FastAPI"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "PG Diploma in Data Science & Analytics",
+      "dates": "Sep 2025 – Sep 2026 · Malappuram, Kerala",
+      "org": "University of Calicut",
+      "summary": "Advanced coursework in statistics, machine learning, deep learning, Python data analysis and SQL."
+    },
+    {
+      "title": "BSc Applied Statistics with Data Science",
+      "dates": "Sep 2021 – Jun 2024 · Kozhikode, Kerala",
+      "org": "University of Calicut",
+      "summary": "I studied applied statistics, Python programming and machine learning."
+    }
+  ],
+  "certificates": [
+    {
+      "title": "Azure AI Essentials Professional Certificate",
+      "org": "Microsoft & LinkedIn"
+    },
+    {
+      "title": "GenAI Powered Data Analytics Job Simulation",
+      "org": "Tata Group · Forage"
+    },
+    {
+      "title": "Data Science Job Simulation",
+      "org": "British Airways"
+    },
+    {
+      "title": "Data Analytics Job Simulation",
+      "org": "Deloitte Australia"
+    },
+    {
+      "title": "GenAI Job Simulation",
+      "org": "BCG"
+    },
+    {
+      "title": "Data Analytics Job Simulation",
+      "org": "Quantium"
+    },
+    {
+      "title": "Data Visualisation: Empowering Business with Effective Insights",
+      "org": "Tata Group"
+    },
+    {
+      "title": "AI Driven Market Analysis & Prediction",
+      "org": "Udemy"
+    }
+  ]
+}
